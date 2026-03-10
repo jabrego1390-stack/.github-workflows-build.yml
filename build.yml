@@ -1,0 +1,58 @@
+name: Compilar PDF a Excel
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependencias
+        run: npm install
+      - name: Compilar Windows
+        run: npm run dist:win
+      - name: Subir ejecutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDF-a-Excel-Windows
+          path: dist/*.exe
+
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependencias
+        run: npm install
+      - name: Compilar Mac
+        run: npm run dist:mac
+      - name: Subir ejecutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDF-a-Excel-Mac
+          path: dist/*.dmg
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependencias
+        run: npm install
+      - name: Compilar Linux
+        run: npm run dist:linux
+      - name: Subir ejecutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDF-a-Excel-Linux
+          path: dist/*.AppImage
